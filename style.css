@@ -1,0 +1,239 @@
+.hidden {
+  display: none !important;
+}
+
+/* スタート画面 */
+.start-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+  width: 100vw;
+  padding: 24px;
+  background: radial-gradient(circle at top left, #fff9e6 0%, #ffeef2 50%, #e6f7ff 100%);
+}
+
+.start-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 6px solid #ffb6c1;
+  border-radius: 40px;
+  padding: 40px 64px;
+  box-shadow: 0 14px 0 rgba(255, 182, 193, 0.45), 0 20px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.start-deco {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  letter-spacing: 0.15em;
+}
+
+.start-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  color: #ff5e8e;
+  text-shadow: 3px 3px 0px #fff0f5, 0 4px 12px rgba(255, 94, 142, 0.25);
+  letter-spacing: 0.08em;
+}
+
+.start-btn {
+  font-family: inherit;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(180deg, #ff85a8 0%, #ff5e8e 100%);
+  border: 5px solid #ffffff;
+  border-radius: 999px;
+  padding: 16px 56px;
+  box-shadow: 0 8px 0 #d94868, 0 12px 20px rgba(255, 94, 142, 0.35);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.start-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #d94868;
+}
+
+/* メイン画面 */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #fff9e6 0%, #ffeef2 50%, #e6f7ff 100%);
+}
+
+/* ヘッダー */
+.main-header {
+  height: 84px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-bottom: 4px dashed #ffb6c1;
+  box-shadow: 0 4px 12px rgba(255, 182, 193, 0.25);
+  z-index: 10;
+}
+
+.header-spacer {
+  width: 160px;
+}
+
+.game-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  color: #ff5e8e;
+  text-shadow: 3px 3px 0px #ffffff, 0 4px 10px rgba(255, 94, 142, 0.3);
+  letter-spacing: 0.08em;
+}
+
+.bgm-btn {
+  width: 160px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #ff6b8b;
+  background-color: #fff0f5;
+  border: 3px solid #ff9eb5;
+  border-radius: 50px;
+  box-shadow: 0 4px 0 #ff9eb5;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.bgm-btn.is-playing {
+  background-color: #ffeb99;
+  border-color: #ffc107;
+  color: #d97706;
+  box-shadow: 0 4px 0 #ffc107;
+}
+
+.bgm-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #ff9eb5;
+}
+
+/* スクロール領域 */
+.game-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 24px 36px;
+}
+
+/* 横3つ × 縦2つが画面内にぴったり収まるサイズ計算 */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: calc((100dvh - 84px - 48px - 24px) / 2);
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ゲーム選択ボタン（カード） */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 5px solid #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.12), 0 12px 20px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  padding: 16px;
+  position: relative;
+}
+
+.game-card:active {
+  transform: translateY(6px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.game-card-icon {
+  font-size: clamp(3.5rem, 6vw, 5rem);
+  line-height: 1;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.1));
+}
+
+.game-card-title {
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 900;
+  color: #4a3b42;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 6px 20px;
+  border-radius: 999px;
+}
+
+.game-card.is-coming-soon {
+  opacity: 0.92;
+  border-style: dashed;
+}
+
+.coming-soon-badge {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background-color: #ff6b8b;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ポップアップモーダル */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-box {
+  background-color: #fff;
+  border: 6px solid #ff9eb5;
+  border-radius: 32px;
+  padding: 36px 48px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-text {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #ff5e8e;
+  margin: 0 0 24px 0;
+}
+
+.modal-close-btn {
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #fff;
+  background-color: #ff6b8b;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 40px;
+  box-shadow: 0 5px 0 #d94868;
+  cursor: pointer;
+}
+
+.modal-close-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #d94868;
+}
