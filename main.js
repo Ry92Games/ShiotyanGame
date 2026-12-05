@@ -1,26 +1,26 @@
 const GAMES = [
   {
-    id: 'game1',
-    title: 'ゲーム 1',
-    icon: '🐰',
+    id: 'game01',
+    title: 'しんけいすいじゃく',
+    icon: '🃏',
     color: '#ffd6e0',
-    path: 'games/game1/index.html',
-    ready: false
+    path: 'games/game01/index.html',
+    ready: true
   },
   {
-    id: 'game2',
+    id: 'game02',
     title: 'ゲーム 2',
-    icon: '🐻',
+    icon: '🍓',
     color: '#fff3b0',
-    path: 'games/game2/index.html',
+    path: 'games/game02/index.html',
     ready: false
   },
   {
-    id: 'game3',
+    id: 'game03',
     title: 'ゲーム 3',
-    icon: '🐱',
+    icon: '🌈',
     color: '#caffbf',
-    path: 'games/game3/index.html',
+    path: 'games/game03/index.html',
     ready: false
   }
 ];
@@ -45,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // 「はじめる」ボタン押下でメイン画面へ遷移＆BGM開始
   startBtn.addEventListener('click', () => {
     CuteAudio.playClick();
     CuteAudio.startBGM();
@@ -54,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
     mainScreen.classList.remove('hidden');
   });
 
-  // ゲームボタンの生成
   GAMES.forEach((game) => {
     const card = document.createElement('button');
     card.className = 'game-card';
@@ -85,13 +83,11 @@ document.addEventListener('DOMContentLoaded', () => {
     gameGrid.appendChild(card);
   });
 
-  // ポップアップを閉じる
   modalCloseBtn.addEventListener('click', () => {
     CuteAudio.playClick();
     modalOverlay.classList.add('hidden');
   });
 
-  // BGMボタンの切り替え
   bgmBtn.addEventListener('click', () => {
     CuteAudio.toggleBGM();
     CuteAudio.playClick();

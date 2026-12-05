@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
   <title>しおちゃんゲーム</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,33 +13,28 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- スタート画面 -->
   <section id="start-screen" class="start-screen">
     <div class="start-card">
-      <div class="start-deco">✨🐰🌸🐱✨</div>
+      <div class="start-deco">🎀🍓🌈🍓🎀</div>
       <h1 class="start-title">しおちゃんゲーム</h1>
       <button id="start-btn" class="start-btn">はじめる</button>
     </div>
   </section>
 
-  <!-- メイン画面 -->
   <div id="main-screen" class="app-container hidden">
     <header class="main-header">
       <div class="header-spacer"></div>
-      <h2 class="game-title">🌸 しおちゃんゲーム 🌸</h2>
+      <h2 class="game-title">🎀 しおちゃんゲーム 🎀</h2>
       <button id="bgm-toggle-btn" class="bgm-btn is-playing" aria-label="おんがくきりかえ">
         🎵 おんがく: ON
       </button>
     </header>
 
     <main class="game-scroll-area">
-      <div id="game-grid" class="game-grid">
-        <!-- main.js によってボタンが自動生成されます -->
-      </div>
+      <div id="game-grid" class="game-grid"></div>
     </main>
   </div>
 
-  <!-- 準備中（仮ボタン用）のポップアップ -->
   <div id="modal-overlay" class="modal-overlay hidden">
     <div class="modal-box">
       <p id="modal-text" class="modal-text">じゅんびちゅうだよ！</p>
